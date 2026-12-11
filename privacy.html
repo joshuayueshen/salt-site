@@ -14,7 +14,7 @@
 <header class="brand">
   <h1>隐私政策 · 隱私權政策 · Privacy Policy</h1>
   <p>盐输入法 · 鹽輸入法 · Salt</p>
-  <p class="muted">生效日期 / 生效日期 / Effective: 2026-10-26</p>
+  <p class="muted">生效日期 / 生效日期 / Effective: 2026-12-09 <!-- EFFECTIVE-DATE --></p>
 </header>
 
 <nav class="lang" aria-label="Language">
@@ -32,7 +32,7 @@
   <h3>1. 键盘不联网</h3>
   <ul>
     <li>键盘扩展不发出任何网络请求。你输入的内容由设备上的 Rime 引擎处理，不会被发送、上传或收集。</li>
-    <li>即使开启「完全访问」，键盘也不联网。</li>
+    <li>开启「完全访问」后，iOS 允许键盘联网，但盐的键盘仍然不发出任何网络请求；不开时，iOS 也不允许键盘联网。</li>
     <li>在密码输入框中，iOS 会自动换用系统键盘，本 App 的键盘接触不到密码。</li>
   </ul>
 
@@ -40,10 +40,11 @@
   <p>为了让输入越用越顺手，本 App 在你的设备上保存以下内容：</p>
   <ul>
     <li>用户词库：键盘学会的词和词频；</li>
-    <li>你粘贴的主题词库、你导入的用户词库；</li>
+    <li>你导入的用户词库；</li>
     <li>不再自动更正的英文词、选过的 emoji（可在设置中关闭「记住我选的 emoji」）；</li>
     <li>你在 App 里编辑的常用语；</li>
     <li>你长按候选置顶的词，以及选了「删除」后不再显示的词；</li>
+    <li>「联想」记住的词对（存在键盘自己的容器里，见下文）；</li>
     <li>输入设置，例如拼音方案、模糊音、字形、键盘布局；</li>
     <li>用户词库和设置的自动备份、导出文件，存放在「文件」App 里可以看到的盐输入法文件夹中。</li>
   </ul>
@@ -51,13 +52,15 @@
   <p>常用语只存在这台设备上（App 与键盘共用的位置），不同步、不上传。</p>
   <p>在键盘的快捷面板里打开「无痕模式」后，盐不再学习你选的词，也不记住不再自动更正的英文词和选过的 emoji，直到你手动关掉。开着时，空格键上会显示「无痕」，每次弹出键盘会短暂提示一次，App 主页也会显示提醒；连续开了 24 小时以上，会问你一次要不要关掉。</p>
   <p>长按候选可以删除或置顶这个词。删除学会的词是从本机的用户词库里删掉；置顶记录只存在这台设备上，不同步。</p>
-  <p>「防误触」（「设置」›「键盘」，默认开启）只在全键盘拼音下起作用：点在按键边缘时，键盘用 App 内置的字母概率表判断你更可能想按哪个键。判断在设备上完成，不另外记录你的按键。</p>
-  <p>「了解我的打字习惯」（打字小测验，在「设置」›「输入」，第一次设置完成后也会邀请你做一次）：你在本 App 里按平时的习惯打几个词和一句话，盐据此建议要打开的模糊音等设置，每一项由你决定。测验时打的字和按键只在内存里用来判断，不会写进存储；测验用的键盘不学词、不记录。本 App 只在这台设备上（本 App 自己的容器里）保存最近一次测验改了哪些设置，以及依据（哪个测验词、你打成了什么拼音）和你习惯整句打还是逐词打，用来在测验页显示和撤销；这份记录不同步、不上传。无痕模式开着时，只保存改了哪些设置。改动后的设置本身和其他输入设置一样（见第 4 节）。</p>
-  <p><strong>仅 TestFlight 测试版：</strong>「设置」›「键盘」›「测试统计（仅测试版）」默认关闭。你手动开启后，键盘每天只记上屏、删除等次数，不记录打出的字、拼音和所在的 App；无痕模式开着时什么都不记。统计只存在这台设备上，不联网；只有你点「导出」才生成文件，由你决定发给谁。App Store 版本没有这个功能。（下面的「用词记录」是另一个功能，会记录文字。）</p>
-  <p><strong>仅 TestFlight 测试版：</strong>「设置」›「键盘」›「用词记录（仅测试版）」默认关闭，只在你手动开启后记录，用来找出词库需要改进的地方。和「测试统计」不同，它<strong>会记录你打出的中文</strong>：开启后，你用盐输入法打中文时，键盘会记下上屏的中文、为它按的键（字母或九宫格数字）、选的是第几个候选、当时排在前三的候选、有没有用「选拼音」、上屏后马上删掉了几个字，以及整段清空或放弃的拼音；也会记下用的词库和键盘布局，时间只记到日期。</p>
+  <p>「防误触」（App 主页「键盘」一栏，默认开启）只在全键盘拼音下起作用：点在按键边缘时，键盘用 App 内置的字母概率表判断你更可能想按哪个键；如果你用全键盘做过打字小测验，还会参考测验算出的 4 个数（你点按键的平均偏移和散布，见下一段）。判断在设备上完成。键盘会用到你点在按键上的哪个位置，但只存成数字：不记录打出的字，也不保存每一次点按。</p>
+  <p>「了解我的打字习惯」（打字小测验，在 App 主页「输入」一栏，第一次设置完成后也会邀请你做一次）：你在本 App 里按平时的习惯打几个词和一句话，盐据此建议要打开的模糊音等设置，每一项由你决定。测验时打的字和按键只在内存里用来判断，不会写进存储；测验用的键盘不学词、不记录。用全键盘做测验时，盐还会从你点在按键上的位置算出 4 个数：平均偏移和散布（以按键大小为单位），存在本 App 与键盘共用的位置，让键盘用来调整防误触和纠错；这 4 个数不含任何字母、点按或时间，不同步、不上传。本 App 只在这台设备上（本 App 自己的容器里）保存最近一次测验改了哪些设置，以及依据（哪个测验词、你打成了什么拼音）和你习惯整句打还是逐词打，用来在测验页显示和撤销；这份记录不同步、不上传。无痕模式开着时，只保存改了哪些设置和这 4 个数。改动后的设置本身和其他输入设置一样（见第 4 节）。</p>
+  <p>「联想」（App 主页「输入」›「候选与联想」，默认开启）：打完中文后，候选栏列出接下来可能打的词。联想用的词频表内置在 App 里，只含词的搭配次数，不含原文。为了把你常用的排在前面，键盘会在这台设备上记住你打完哪个词后接着打了哪个词（词对和次数，最多约 5000 组，满了先删最久没用的），不记所在的 App。无痕模式开着时、打英文时、在密码框里，以及在 App 标明了内容类型（如验证码、用户名、姓名、电话、邮箱、网址、地址、银行卡）或使用数字、电话、邮箱、网址等非标准键盘的输入框里，都不记。词对只存在键盘自己的容器里，不联网，不随 iCloud 同步。点「输入」›「候选与联想」›「清除联想记录」后，下次弹出键盘时会删除已记住的词对；关闭「联想」后不再记录，也不再显示联想；删除本 App 也会一并删除。</p>
+  <p>给候选排序时，键盘会读取光标前的一小段文字（上文），用随 App 安装的一个语言模型，在这台设备上判断哪个词或整句接在后面更通顺。这个模型在本机运行，不联网，也不会从你打的字里学习；光标前的文字只在内存里使用，不保存，不会离开这台设备。App Store 版本和测试版都是如此。</p>
+  <p><strong>仅 TestFlight 测试版：</strong>App 主页「测试版」›「测试统计（仅测试版）」默认关闭。你手动开启后，键盘每天只记上屏、删除等次数，以及空格上滑动、中/英马上切回等几种可能误触的次数，并累计每个字母键点在按键上的位置（只有求和的数字，不分日期）；不记录打出的字、拼音和所在的 App；无痕模式开着时什么都不记。统计只存在这台设备上，不联网；只有你点「导出」才生成文件，由你决定发给谁。App Store 版本没有这个功能。（下面的「用词记录」是另一个功能，会记录文字。）</p>
+  <p><strong>仅 TestFlight 测试版：</strong>App 主页「测试版」›「用词记录（仅测试版）」默认关闭，只在你手动开启后记录，用来找出词库需要改进的地方。和「测试统计」不同，它<strong>会记录你打出的中文</strong>：开启后，你用盐输入法打中文时，键盘会记下上屏的中文、为它按的键（字母或九宫格数字）、选的是第几个候选、当时排在前三的候选、有没有用「选拼音」、上屏后马上删掉了几个字，以及整段清空或放弃的拼音；也会记下用的词库和键盘布局，时间只记到日期。</p>
   <p>用词记录不记录：英文输入；密码框里打的字；App 标明了内容类型（如验证码、用户名、姓名、电话、邮箱、网址、地址、银行卡）或使用数字、电话、邮箱、网址等非标准键盘的输入框里打的字；你在哪个 App 里打字；输入框里原有的文字。无痕模式开着时暂停记录。</p>
   <p>用词记录只存在这台设备上：开了「完全访问」时存在本 App 与键盘共用的 App 群组容器里，没开时先存在键盘自己的容器里，开启后再移过去。它不联网，也不随 iCloud 同步。开启 14 天后自动关闭，已有记录保留到你清除为止；文件超过 20 MB 时会删掉最早的记录。只有你点「导出」才生成文件，由你决定发给谁；随时可以点「清除」删除全部记录，删除本 App 也会一并删除。App Store 版本没有这个功能。</p>
-  <p><strong>仅 TestFlight 测试版：</strong>「联想」（「设置」›「输入」，测试版默认开启）：打完中文后，候选栏列出接下来可能打的词。联想用的词频表内置在 App 里，只含词的搭配次数，不含原文。为了把你常用的排在前面，键盘会在这台设备上记住你打完哪个词后接着打了哪个词（词对和次数，最多约 5000 组，满了先删最久没用的），不记所在的 App。无痕模式开着时、打英文时，以及「用词记录」不记录的那些输入框里（密码、验证码、电话、邮箱、网址、地址等），都不记。词对只存在键盘自己的容器里，不联网，不随 iCloud 同步。点「设置」›「输入」›「清除联想记录」后，下次弹出键盘时会删除已记住的词对；关闭「联想」后不再记录，也不再显示联想；删除本 App 也会一并删除。App Store 版本暂时没有这个功能。</p>
+  <p><strong>仅 TestFlight 测试版：</strong>「AI 重排（实验）」（「输入」›「候选与联想」）：开启后，键盘换用随 App 安装的另一个小型语言模型，结合光标前的文字，在这台设备上给整句候选重新排序。它同样不联网，不学习，也不保存你打的字或光标前的文字。App Store 版本没有这个实验开关。</p>
   <p>键盘提供英文拼写建议时，会使用 iOS 提供给键盘的通讯录姓名和「文本替换」。这些内容由系统交给键盘，只在设备上使用，不会保存到别处或发送出去。本 App 不请求通讯录权限。</p>
 
   <h3>3. App 什么时候联网</h3>
@@ -70,8 +73,8 @@
 
   <h3>4. iCloud 同步</h3>
   <ul>
-    <li>iCloud 同步默认开启，可在「设置」›「iCloud 同步」中随时关闭。</li>
-    <li>同步的内容：用户词库（学会的词）、主题词库、不再自动更正的英文词，以及以下输入设置：模糊音、拼音方案、字形、英文拼写建议、自动更正、拼音显示在输入框中、九宫格英文候选、九宫格简拼。常用语、候选置顶、联想记住的词对和打字小测验记录不同步。</li>
+    <li>iCloud 同步先问再开：新安装时同步是关着的。词库第一次准备好时，App 会问你一次「把学会的词同步到你自己的 iCloud？」，你选「同步」才开始。之后可在 App 主页「词库」›「iCloud 同步」中随时打开或关闭。</li>
+    <li>同步的内容：用户词库（学会的词）、不再自动更正的英文词，以及以下输入设置：模糊音、拼音方案、字形、英文拼写建议、自动更正、拼音显示在输入框中、九宫格英文候选、九宫格简拼。常用语、候选置顶、联想记住的词对和打字小测验记录不同步。</li>
     <li>这些数据通过 Apple 的 CloudKit 存在<strong>你自己 iCloud 账号的私有数据库</strong>里。开发者无法访问私有数据库，看不到你的数据。存储和传输由 Apple 负责，适用 Apple 的隐私政策。</li>
     <li>同步只由主 App 完成，键盘扩展不联网。</li>
   </ul>
@@ -84,14 +87,15 @@
   </ul>
 
   <h3>6. 「完全访问」</h3>
-  <p>「完全访问」不是必须的。本 App 只用它来做按键震动、快捷面板里的粘贴和打开 App，以及让键盘把你在键盘里改的设置、不再自动更正的英文词和选过的 emoji 存到与 App 共用的位置（英文词因此能随 iCloud 同步）。它不会让键盘联网。</p>
+  <p>「完全访问」不是必须的。本 App 只用它来做按键震动、快捷面板里的粘贴和打开 App、空的验证码栏和数字输入框里的粘贴按钮，以及让键盘把你在键盘里改的设置、不再自动更正的英文词和选过的 emoji 存到与 App 共用的位置（英文词因此能随 iCloud 同步）。开了它，键盘也不发出任何网络请求。</p>
   <p>快捷面板里的「粘贴」是 iOS 系统提供的粘贴按钮：只有你点它时，系统才把剪贴板内容交给键盘，键盘直接放进输入框，所以不会弹出「允许粘贴」的询问。剪贴板内容不会被保存，也不会被上传。</p>
+  <p>在验证码栏或数字输入框里，键盘会问 iOS 剪贴板里是不是数字：iOS 只回答是或不是，键盘看不到内容；别的输入框里不会问。输入框是空的、剪贴板里是数字时，才显示系统的粘贴按钮，同样只有你点它，键盘才拿到剪贴板内容，直接放进输入框，不保存、不上传。旁边的「切换键盘」按钮不需要完全访问，也不记录任何东西。</p>
 
   <h3>7. 儿童</h3>
   <p>本 App 不收集任何人的个人数据，包括儿童。</p>
 
   <h3>8. 未来的功能</h3>
-  <p>当前版本没有 AI 功能。将来如果加入需要联网的功能（例如按你的要求生成 AI 词库），只会在你主动使用时由主 App 联网，键盘仍然不联网；上线前我们会先更新本政策。</p>
+  <p>将来如果加入需要联网的新功能，只会在你主动使用时由主 App 联网，键盘仍然不联网；上线前我们会先更新本政策。</p>
 
   <h3>9. 政策变更与联系方式</h3>
   <p>本政策如有变更，会在本页更新并修改生效日期。有任何问题，请发邮件到 <a href="mailto:saltkeyboard.app@gmail.com">saltkeyboard.app@gmail.com</a>。</p>
@@ -101,11 +105,12 @@
 <section id="zh-Hant" class="lang-block" lang="zh-Hant">
   <h2>隱私權政策</h2>
   <p>鹽輸入法（下稱「本 App」）由個人開發者 Yue Shen 開發。本政策說明本 App 和它的鍵盤擴充功能如何處理你的資料。簡單地說：<strong>你打的字只在你的裝置上處理，開發者不收集任何資料。</strong></p>
+  <p class="muted">以下引號內是 App 在繁體中文裝置上實際顯示的字樣。</p>
 
   <h3>1. 鍵盤不連網</h3>
   <ul>
     <li>鍵盤擴充功能不發出任何網路請求。你輸入的內容由裝置上的 Rime 引擎處理，不會被傳送、上傳或收集。</li>
-    <li>即使開啟「完整取用」，鍵盤也不連網。</li>
+    <li>開啟「完整取用」後，iOS 允許鍵盤連網，但鹽的鍵盤仍然不發出任何網路請求；不開時，iOS 也不允許鍵盤連網。</li>
     <li>在密碼輸入框中，iOS 會自動換用系統鍵盤，本 App 的鍵盤接觸不到密碼。</li>
   </ul>
 
@@ -113,38 +118,41 @@
   <p>為了讓輸入越用越順手，本 App 在你的裝置上儲存以下內容：</p>
   <ul>
     <li>使用者詞庫：鍵盤學會的詞和詞頻；</li>
-    <li>你貼上的主題詞庫、你匯入的使用者詞庫；</li>
-    <li>不再自動修正的英文字、選過的 emoji（可在設定中關閉「记住我选的 emoji」）；</li>
+    <li>你匯入的使用者詞庫；</li>
+    <li>不再自動修正的英文字、選過的 emoji（可在設定中關閉「記住我選的 emoji」）；</li>
     <li>你在 App 裡編輯的常用語；</li>
-    <li>你長按候選置頂的詞，以及選了「删除」後不再顯示的詞；</li>
+    <li>你長按候選置頂的詞，以及選了「刪除」後不再顯示的詞；</li>
+    <li>「聯想」記住的詞對（存在鍵盤自己的容器裡，見下文）；</li>
     <li>輸入設定，例如拼音方案、模糊音、字形、鍵盤佈局；</li>
     <li>使用者詞庫和設定的自動備份、匯出檔案，存放在「檔案」App 看得到的鹽輸入法資料夾中。</li>
   </ul>
   <p>這些資料只儲存在本機：詞庫和設定在本 App 與鍵盤共用的 App 群組容器裡，備份和匯出在本 App 自己的資料夾裡。刪除本 App 會一併刪除它們，你另存到別處的副本除外。</p>
   <p>常用語只存在這台裝置上（App 與鍵盤共用的位置），不同步、不上傳。</p>
-  <p>在鍵盤的快捷面板裡打開「无痕模式」後，鹽不再學習你選的詞，也不記住不再自動修正的英文字和選過的 emoji，直到你手動關掉。開著時，空白鍵上會顯示「無痕」，每次叫出鍵盤會短暫提示一次，App 主頁也會顯示提醒；連續開了 24 小時以上，會問你一次要不要關掉。</p>
+  <p>在鍵盤的快捷面板裡打開「無痕模式」後，鹽不再學習你選的詞，也不記住不再自動修正的英文字和選過的 emoji，直到你手動關掉。開著時，空白鍵上會顯示「無痕」，每次叫出鍵盤會短暫提示一次，App 首頁也會顯示提醒；連續開了 24 小時以上，會問你一次要不要關掉。</p>
   <p>長按候選可以刪除或置頂這個詞。刪除學會的詞是從本機的使用者詞庫裡刪掉；置頂記錄只存在這台裝置上，不同步。</p>
-  <p>「防误触」（「设置」›「键盘」，預設開啟）只在全鍵盤拼音下起作用：點在按鍵邊緣時，鍵盤用 App 內建的字母機率表判斷你比較可能想按哪個鍵。判斷在裝置上完成，不另外記錄你的按鍵。</p>
-  <p>「了解我的打字习惯」（打字小測驗，在「设置」›「输入」，第一次設定完成後也會邀請你做一次）：你在本 App 裡按平時的習慣打幾個詞和一句話，鹽據此建議要打開的模糊音等設定，每一項由你決定。測驗時打的字和按鍵只在記憶體裡用來判斷，不會寫進儲存空間；測驗用的鍵盤不學詞、不記錄。本 App 只在這台裝置上（本 App 自己的容器裡）儲存最近一次測驗改了哪些設定，以及依據（哪個測驗詞、你打成了什麼拼音）和你習慣整句打還是逐詞打，用來在測驗頁顯示和撤銷；這份記錄不同步、不上傳。無痕模式開著時，只儲存改了哪些設定。改動後的設定本身和其他輸入設定一樣（見第 4 節）。</p>
-  <p><strong>僅限 TestFlight 測試版：</strong>「设置」›「键盘」›「测试统计（仅测试版）」預設關閉。你手動開啟後，鍵盤每天只記上屏、刪除等次數，不記錄打出的字、拼音和所在的 App；無痕模式開著時什麼都不記。統計只存在這台裝置上，不連網；只有你點「导出」才產生檔案，由你決定傳給誰。App Store 版本沒有這個功能。（下面的「用词记录」是另一個功能，會記錄文字。）</p>
-  <p><strong>僅限 TestFlight 測試版：</strong>「设置」›「键盘」›「用词记录（仅测试版）」預設關閉，只在你手動開啟後記錄，用來找出詞庫需要改進的地方。和「测试统计」不同，它<strong>會記錄你打出的中文</strong>：開啟後，你用鹽輸入法打中文時，鍵盤會記下上屏的中文、為它按的鍵（字母或九宮格數字）、選的是第幾個候選、當時排在前三的候選、有沒有用「选拼音」、上屏後馬上刪掉了幾個字，以及整段清空或放棄的拼音；也會記下用的詞庫和鍵盤佈局，時間只記到日期。</p>
+  <p>「防誤觸」（App 首頁「鍵盤」一欄，預設開啟）只在全鍵盤拼音下起作用：點在按鍵邊緣時，鍵盤用 App 內建的字母機率表判斷你比較可能想按哪個鍵；如果你用全鍵盤做過打字小測驗，還會參考測驗算出的 4 個數（你點按鍵的平均偏移和散布，見下一段）。判斷在裝置上完成。鍵盤會用到你點在按鍵上的哪個位置，但只存成數字：不記錄打出的字，也不儲存每一次點按。</p>
+  <p>「瞭解我的打字習慣」（打字小測驗，在 App 首頁「輸入」一欄，第一次設定完成後也會邀請你做一次）：你在本 App 裡按平時的習慣打幾個詞和一句話，鹽據此建議要打開的模糊音等設定，每一項由你決定。測驗時打的字和按鍵只在記憶體裡用來判斷，不會寫進儲存空間；測驗用的鍵盤不學詞、不記錄。用全鍵盤做測驗時，鹽還會從你點在按鍵上的位置算出 4 個數：平均偏移和散布（以按鍵大小為單位），存在本 App 與鍵盤共用的位置，讓鍵盤用來調整防誤觸和糾錯；這 4 個數不含任何字母、點按或時間，不同步、不上傳。本 App 只在這台裝置上（本 App 自己的容器裡）儲存最近一次測驗改了哪些設定，以及依據（哪個測驗詞、你打成了什麼拼音）和你習慣整句打還是逐詞打，用來在測驗頁顯示和撤銷；這份記錄不同步、不上傳。無痕模式開著時，只儲存改了哪些設定和這 4 個數。改動後的設定本身和其他輸入設定一樣（見第 4 節）。</p>
+  <p>「聯想」（App 首頁「輸入」›「候選與聯想」，預設開啟）：打完中文後，候選列列出接下來可能打的詞。聯想用的詞頻表內建在 App 裡，只含詞的搭配次數，不含原文。為了把你常用的排在前面，鍵盤會在這台裝置上記住你打完哪個詞後接著打了哪個詞（詞對和次數，最多約 5000 組，滿了先刪最久沒用的），不記所在的 App。無痕模式開著時、打英文時、在密碼框裡，以及在 App 標明了內容類型（如驗證碼、使用者名稱、姓名、電話、電子郵件、網址、地址、信用卡）或使用數字、電話、電子郵件、網址等非標準鍵盤的輸入框裡，都不記。詞對只存在鍵盤自己的容器裡，不連網，不隨 iCloud 同步。點「輸入」›「候選與聯想」›「清除聯想記錄」後，下次叫出鍵盤時會刪除已記住的詞對；關閉「聯想」後不再記錄，也不再顯示聯想；刪除本 App 也會一併刪除。</p>
+  <p>排候選時，鍵盤會讀取游標前的一小段文字（上文），用隨 App 安裝的一個語言模型，在這台裝置上判斷哪個詞或整句接在後面比較通順。這個模型在本機執行，不連網，也不會從你打的字裡學習；游標前的文字只在記憶體裡使用，不儲存，不會離開這台裝置。App Store 版本和測試版都是如此。</p>
+  <p><strong>僅限 TestFlight 測試版：</strong>App 首頁「測試版」›「測試統計（僅測試版）」預設關閉。你手動開啟後，鍵盤每天只記上屏、刪除等次數，以及空白鍵上滑動、中/英馬上切回等幾種可能誤觸的次數，並累計每個字母鍵點在按鍵上的位置（只有加總的數字，不分日期）；不記錄打出的字、拼音和所在的 App；無痕模式開著時什麼都不記。統計只存在這台裝置上，不連網；只有你點「匯出」才產生檔案，由你決定傳給誰。App Store 版本沒有這個功能。（下面的「用詞記錄」是另一個功能，會記錄文字。）</p>
+  <p><strong>僅限 TestFlight 測試版：</strong>App 首頁「測試版」›「用詞記錄（僅測試版）」預設關閉，只在你手動開啟後記錄，用來找出詞庫需要改進的地方。和「測試統計」不同，它<strong>會記錄你打出的中文</strong>：開啟後，你用鹽輸入法打中文時，鍵盤會記下上屏的中文、為它按的鍵（字母或九宮格數字）、選的是第幾個候選、當時排在前三的候選、有沒有用「選拼音」、上屏後馬上刪掉了幾個字，以及整段清空或放棄的拼音；也會記下用的詞庫和鍵盤佈局，時間只記到日期。</p>
   <p>用詞記錄不記錄：英文輸入；密碼框裡打的字；App 標明了內容類型（如驗證碼、使用者名稱、姓名、電話、電子郵件、網址、地址、信用卡）或使用數字、電話、電子郵件、網址等非標準鍵盤的輸入框裡打的字；你在哪個 App 裡打字；輸入框裡原有的文字。無痕模式開著時暫停記錄。</p>
-  <p>用詞記錄只存在這台裝置上：開了「完整取用」時存在本 App 與鍵盤共用的 App 群組容器裡，沒開時先存在鍵盤自己的容器裡，開啟後再移過去。它不連網，也不隨 iCloud 同步。開啟 14 天後自動關閉，已有記錄保留到你清除為止；檔案超過 20 MB 時會刪掉最早的記錄。只有你點「导出」才產生檔案，由你決定傳給誰；隨時可以點「清除」刪除全部記錄，刪除本 App 也會一併刪除。App Store 版本沒有這個功能。</p>
-  <p><strong>僅限 TestFlight 測試版：</strong>「联想」（「设置」›「输入」，測試版預設開啟）：打完中文後，候選列列出接下來可能打的詞。聯想用的詞頻表內建在 App 裡，只含詞的搭配次數，不含原文。為了把你常用的排在前面，鍵盤會在這台裝置上記住你打完哪個詞後接著打了哪個詞（詞對和次數，最多約 5000 組，滿了先刪最久沒用的），不記所在的 App。無痕模式開著時、打英文時，以及「用词记录」不記錄的那些輸入框裡（密碼、驗證碼、電話、電子郵件、網址、地址等），都不記。詞對只存在鍵盤自己的容器裡，不連網，不隨 iCloud 同步。點「设置」›「输入」›「清除联想记录」後，下次叫出鍵盤時會刪除已記住的詞對；關閉「联想」後不再記錄，也不再顯示聯想；刪除本 App 也會一併刪除。App Store 版本暫時沒有這個功能。</p>
+  <p>用詞記錄只存在這台裝置上：開了「完整取用」時存在本 App 與鍵盤共用的 App 群組容器裡，沒開時先存在鍵盤自己的容器裡，開啟後再移過去。它不連網，也不隨 iCloud 同步。開啟 14 天後自動關閉，已有記錄保留到你清除為止；檔案超過 20 MB 時會刪掉最早的記錄。只有你點「匯出」才產生檔案，由你決定傳給誰；隨時可以點「清除」刪除全部記錄，刪除本 App 也會一併刪除。App Store 版本沒有這個功能。</p>
+  <p><strong>僅限 TestFlight 測試版：</strong>「AI 重排（實驗）」（「輸入」›「候選與聯想」）：開啟後，鍵盤改用隨 App 安裝的另一個小型語言模型，結合游標前的文字，在這台裝置上替整句候選重新排序。它同樣不連網，不學習，也不儲存你打的字或游標前的文字。App Store 版本沒有這個實驗開關。</p>
   <p>鍵盤提供英文拼字建議時，會使用 iOS 提供給鍵盤的聯絡人姓名和「替代文字」。這些內容由系統交給鍵盤，只在裝置上使用，不會儲存到別處或傳送出去。本 App 不要求聯絡人權限。</p>
 
   <h3>3. App 什麼時候連網</h3>
   <p>只有主 App 會連網，而且只在以下兩種情況：</p>
   <ol>
-    <li><strong>下載霧凇拼音詞庫。</strong>只有在你點「下载雾凇词库」或「检查更新」時，App 才會從霧凇拼音在 GitHub 上的官方儲存庫（github.com / raw.githubusercontent.com）下載詞庫檔案。這只是下載，不會上傳你的任何資料。和造訪任何網站一樣，GitHub 會收到一般的網路請求資訊（如 IP 位址），適用 GitHub 的隱私權政策。</li>
+    <li><strong>下載霧凇拼音詞庫。</strong>只有在你點「下載霧凇詞庫」或「檢查更新」時，App 才會從霧凇拼音在 GitHub 上的官方儲存庫（github.com / raw.githubusercontent.com）下載詞庫檔案。這只是下載，不會上傳你的任何資料。和造訪任何網站一樣，GitHub 會收到一般的網路請求資訊（如 IP 位址），適用 GitHub 的隱私權政策。</li>
     <li><strong>iCloud 同步。</strong>見下一節。</li>
   </ol>
   <p>此外，當你點 App 內的專案首頁或開源授權連結時，會在瀏覽器中打開對應網頁。</p>
 
   <h3>4. iCloud 同步</h3>
   <ul>
-    <li>iCloud 同步預設開啟，可在「设置」›「iCloud 同步」中隨時關閉。</li>
-    <li>同步的內容：使用者詞庫（學會的詞）、主題詞庫、不再自動修正的英文字，以及以下輸入設定：模糊音、拼音方案、字形、英文拼字建議、自動修正、拼音顯示在輸入框中、九宮格英文候選、九宮格簡拼。常用語、候選置頂、聯想記住的詞對和打字小測驗記錄不同步。</li>
+    <li>iCloud 同步先問再開：新安裝時同步是關著的。詞庫第一次準備好時，App 會問你一次「把學會的詞同步到你自己的 iCloud？」，你選「同步」才開始。之後可在 App 首頁「詞庫」›「iCloud 同步」中隨時打開或關閉。</li>
+    <li>同步的內容：使用者詞庫（學會的詞）、不再自動修正的英文字，以及以下輸入設定：模糊音、拼音方案、字形、英文拼字建議、自動修正、拼音顯示在輸入框中、九宮格英文候選、九宮格簡拼。常用語、候選置頂、聯想記住的詞對和打字小測驗記錄不同步。</li>
     <li>這些資料透過 Apple 的 CloudKit 存在<strong>你自己 iCloud 帳號的私人資料庫</strong>裡。開發者無法存取私人資料庫，看不到你的資料。儲存和傳輸由 Apple 負責，適用 Apple 的隱私權政策。</li>
     <li>同步只由主 App 完成，鍵盤擴充功能不連網。</li>
   </ul>
@@ -153,18 +161,19 @@
   <ul>
     <li>沒有帳號，不需要登入。</li>
     <li>沒有廣告，沒有第三方統計或分析工具，不追蹤你。</li>
-    <li>開發者不收集、不出售、不分享任何個人資料或輸入內容。我們只會收到你在測試版裡自己匯出、自己傳給我們的「测试统计」或「用词记录」檔案。</li>
+    <li>開發者不收集、不出售、不分享任何個人資料或輸入內容。我們只會收到你在測試版裡自己匯出、自己傳給我們的「測試統計」或「用詞記錄」檔案。</li>
   </ul>
 
   <h3>6. 「完整取用」</h3>
-  <p>「完整取用」不是必須的。本 App 只用它來做按鍵震動、快捷面板裡的貼上和打開 App，以及讓鍵盤把你在鍵盤裡改的設定、不再自動修正的英文字和選過的 emoji 存到與 App 共用的位置（英文字因此能隨 iCloud 同步）。它不會讓鍵盤連網。</p>
-  <p>快捷面板裡的「粘贴」（貼上）是 iOS 系統提供的貼上按鈕：只有你點它時，系統才把剪貼簿內容交給鍵盤，鍵盤直接放進輸入框，所以不會跳出「允許貼上」的詢問。剪貼簿內容不會被儲存，也不會被上傳。</p>
+  <p>「完整取用」不是必須的。本 App 只用它來做按鍵震動、快捷面板裡的貼上和打開 App、空白的驗證碼欄和數字輸入框裡的貼上按鈕，以及讓鍵盤把你在鍵盤裡改的設定、不再自動修正的英文字和選過的 emoji 存到與 App 共用的位置（英文字因此能隨 iCloud 同步）。開了它，鍵盤也不發出任何網路請求。</p>
+  <p>快捷面板裡的「貼上」是 iOS 系統提供的貼上按鈕：只有你點它時，系統才把剪貼簿內容交給鍵盤，鍵盤直接放進輸入框，所以不會跳出「允許貼上」的詢問。剪貼簿內容不會被儲存，也不會被上傳。</p>
+  <p>在驗證碼欄或數字輸入框裡，鍵盤會問 iOS 剪貼簿裡是不是數字：iOS 只回答是或不是，鍵盤看不到內容；其他輸入框裡不會問。輸入框是空白的、剪貼簿裡是數字時，才顯示系統的貼上按鈕，同樣只有你點它，鍵盤才拿到剪貼簿內容，直接放進輸入框，不儲存、不上傳。旁邊的「切換鍵盤」按鈕不需要完整取用，也不記錄任何東西。</p>
 
   <h3>7. 兒童</h3>
   <p>本 App 不收集任何人的個人資料，包括兒童。</p>
 
   <h3>8. 未來的功能</h3>
-  <p>目前版本沒有 AI 功能。將來如果加入需要連網的功能（例如依你的要求產生 AI 詞庫），只會在你主動使用時由主 App 連網，鍵盤仍然不連網；上線前我們會先更新本政策。</p>
+  <p>將來如果加入需要連網的新功能，只會在你主動使用時由主 App 連網，鍵盤仍然不連網；上線前我們會先更新本政策。</p>
 
   <h3>9. 政策變更與聯絡方式</h3>
   <p>本政策如有變更，會在本頁更新並修改生效日期。有任何問題，請寄信到 <a href="mailto:saltkeyboard.app@gmail.com">saltkeyboard.app@gmail.com</a>。</p>
@@ -174,11 +183,12 @@
 <section id="en" class="lang-block" lang="en">
   <h2>Privacy Policy</h2>
   <p>Salt (盐输入法 / 鹽輸入法, "the app") is made by independent developer Yue Shen. This policy explains how the app and its keyboard extension handle your data. In short: <strong>what you type is processed only on your device, and the developer collects no data.</strong></p>
+  <p class="muted">The app's screens are in Chinese: Traditional Chinese on a device set to Traditional Chinese, Simplified Chinese otherwise. Labels below are shown as they appear in the Simplified Chinese screens, with a translation where helpful.</p>
 
   <h3>1. The keyboard never goes online</h3>
   <ul>
     <li>The keyboard extension makes no network requests. What you type is processed on your device by the Rime engine and is never sent, uploaded or collected.</li>
-    <li>This stays true with Full Access turned on.</li>
+    <li>With Full Access on, iOS allows a keyboard to go online, but Salt's keyboard still makes no network requests; with it off, iOS doesn't allow it at all.</li>
     <li>In password fields iOS switches to the system keyboard, so Salt's keyboard never sees passwords.</li>
   </ul>
 
@@ -186,10 +196,11 @@
   <p>To get better as you type, the app stores the following on your device:</p>
   <ul>
     <li>your user dictionary: words the keyboard has learned and how often you use them;</li>
-    <li>topic word lists you paste in, and user dictionaries you import;</li>
+    <li>user dictionaries you import;</li>
     <li>English words you told it not to autocorrect, and emoji you pick (turn off 记住我选的 emoji in Settings to stop remembering emoji);</li>
     <li>saved phrases (常用语) you edit in the app;</li>
     <li>candidates you pin by long-pressing them, and words you chose to delete so they no longer appear;</li>
+    <li>the word pairs 联想 (next-word suggestions) remembers, kept in the keyboard's own container (see below);</li>
     <li>input settings such as pinyin scheme, fuzzy pinyin, script and keyboard layout;</li>
     <li>automatic backups and exports of your user dictionary and settings, in the Salt folder you can see in the Files app.</li>
   </ul>
@@ -197,13 +208,15 @@
   <p>Saved phrases are stored only on this device (in the space the app and keyboard share). They are never synced or uploaded.</p>
   <p>When you turn on Incognito (无痕模式) in the keyboard's quick panel, Salt stops learning the words you pick, and stops remembering English words you told it not to autocorrect and the emoji you pick, until you turn it off. While it's on, the space bar shows 无痕 (Incognito), a short notice appears each time the keyboard comes up, and the app's home screen shows a reminder; after 24 hours on, Salt asks you once whether to turn it off.</p>
   <p>Long-press a candidate to delete or pin it. Deleting a learned word removes it from the user dictionary on your device; pins are stored only on this device and don't sync.</p>
-  <p>防误触 (Touch correction, in 设置 › 键盘, on by default) works only on the full pinyin keyboard: when you tap near the edge of a key, the keyboard uses a letter-probability table built into the app to pick the key you more likely meant. This happens on device, and your key presses are not recorded for it.</p>
-  <p>了解我的打字习惯 (the typing quiz, in 设置 › 输入; also offered once when first setup finishes): you type a few words and a sentence in the app your usual way, and Salt suggests settings such as fuzzy pinyin options to turn on; you decide on each one. What you type and the keys you press during the quiz are used in memory only and never written to storage; the quiz keyboard learns and records nothing. On this device only (in the app's own container), the app keeps which settings the last quiz changed, the evidence for each (which quiz word, and the pinyin you typed for it), and whether you tend to type whole sentences or word by word, so the quiz page can show them and let you undo each change. This record never syncs or leaves the device. While Incognito (无痕模式) is on, only the changed settings are kept. The changed settings themselves are treated like any other input setting (see section 4).</p>
-  <p><strong>TestFlight builds only:</strong> 测试统计 (Typing stats, in 设置 › 键盘) is off by default. If you turn it on, the keyboard keeps daily counts such as commits and deletions; it never records the text you type, the pinyin, or which app you're in, and records nothing while Incognito is on. The counts stay on this device and never go online; a file is created only when you tap 导出 (Export), and you decide who gets it. The App Store version doesn't have this feature. (The word log below is a separate feature, and it does record text.)</p>
-  <p><strong>TestFlight builds only:</strong> 用词记录 (Word log, in 设置 › 键盘) is off by default and records only after you turn it on; it helps us find where the word lists need work. Unlike typing stats, <strong>it records the Chinese you type</strong>: while it's on and you type Chinese with Salt, the keyboard records the text you commit, the keys you pressed for it (letters or 9-key digits), which candidate you picked and the top three shown at the time, whether you used 选拼音, how many characters you deleted right after committing, and pinyin you cleared or abandoned. It also notes the word list and keyboard layout in use, with dates only, not times.</p>
+  <p>防误触 (Touch correction, on the app's home screen under 键盘 (Keyboard), on by default) works only on the full pinyin keyboard: when you tap near the edge of a key, the keyboard uses a letter-probability table built into the app to pick the key you more likely meant, and, if you took the typing quiz on the full keyboard, the 4 numbers the quiz worked out (your average tap offset and spread; see the next paragraph). This happens on device. The keyboard uses where on a key you tap, but keeps it only as numbers: it doesn't record the text you type or save individual taps.</p>
+  <p>了解我的打字习惯 (the typing quiz, on the app's home screen under 输入 (Input); also offered once when first setup finishes): you type a few words and a sentence in the app your usual way, and Salt suggests settings such as fuzzy pinyin options to turn on; you decide on each one. What you type and the keys you press during the quiz are used in memory only and never written to storage; the quiz keyboard learns and records nothing. When you take the quiz on the full keyboard, Salt also works out 4 numbers from where on the keys you tap: your average offset and spread, in key sizes. They are kept in the space the app and keyboard share so the keyboard can tune touch correction and typo correction; they hold no letters, taps or times, and never sync or leave the device. On this device only (in the app's own container), the app keeps which settings the last quiz changed, the evidence for each (which quiz word, and the pinyin you typed for it), and whether you tend to type whole sentences or word by word, so the quiz page can show them and let you undo each change. This record never syncs or leaves the device. While Incognito (无痕模式) is on, only the changed settings and these 4 numbers are kept. The changed settings themselves are treated like any other input setting (see section 4).</p>
+  <p>联想 (next-word suggestions, on the app's home screen under 输入 (Input) › 候选与联想 (Candidates &amp; suggestions), on by default): after you type Chinese, the candidate bar lists words you may type next. The word-frequency table behind it is built into the app and holds only counts of which words go together, no source text. To put your own habits first, the keyboard remembers on this device which word you typed after which (word pairs and counts, up to about 5,000; the least recently used go first when full), never which app you're in. Nothing is remembered while Incognito (无痕模式) is on, while you type English, in password fields, or in fields where the app declares a content type (such as verification codes, usernames, names, phone numbers, email, URLs, addresses or card numbers) or uses a non-standard keyboard (such as number, phone, email or URL keyboards). The pairs stay in the keyboard's own container; they never go online and don't sync with iCloud. Tap 清除联想记录 (Clear) on the same page and the remembered pairs are deleted the next time the keyboard comes up; turning 联想 off stops both suggestions and remembering; deleting the app deletes them too.</p>
+  <p>To order candidates, the keyboard reads a short stretch of text before the cursor and uses a language model installed with the app to judge, on this device, which word or sentence follows more naturally. The model runs on the device, never goes online, and doesn't learn from what you type; the text before the cursor is used in memory only, never stored, and never leaves the device. This applies to the App Store version and to TestFlight builds alike.</p>
+  <p><strong>TestFlight builds only:</strong> 测试统计 (Typing stats, on the app's home screen under 测试版 (Test build)) is off by default. If you turn it on, the keyboard keeps daily counts such as commits and deletions, plus a few likely mis-touches (such as a slide on the space bar or switching 中/英 straight back), and running sums of where on each letter key you tap (numbers only, not split by day); it never records the text you type, the pinyin, or which app you're in, and records nothing while Incognito is on. The counts stay on this device and never go online; a file is created only when you tap 导出 (Export), and you decide who gets it. The App Store version doesn't have this feature. (The word log below is a separate feature, and it does record text.)</p>
+  <p><strong>TestFlight builds only:</strong> 用词记录 (Word log, on the app's home screen under 测试版 (Test build)) is off by default and records only after you turn it on; it helps us find where the word lists need work. Unlike typing stats, <strong>it records the Chinese you type</strong>: while it's on and you type Chinese with Salt, the keyboard records the text you commit, the keys you pressed for it (letters or 9-key digits), which candidate you picked and the top three shown at the time, whether you used 选拼音, how many characters you deleted right after committing, and pinyin you cleared or abandoned. It also notes the word list and keyboard layout in use, with dates only, not times.</p>
   <p>The word log never records: English typing; anything typed in password fields; anything typed in fields where the app declares a content type (such as verification codes, usernames, names, phone numbers, email, URLs, addresses or card numbers) or uses a non-standard keyboard (such as number, phone, email or URL keyboards); which app you're typing in; or text already in the field. It pauses while Incognito (无痕模式) is on.</p>
   <p>The word log stays on this device: with Full Access on, in the App Group container shared by the app and its keyboard; without it, in the keyboard's own container until Full Access is turned on. It never goes online and doesn't sync with iCloud. It turns itself off 14 days after you turn it on; what was recorded stays until you clear it, and past 20 MB the oldest entries are dropped. A file is created only when you tap 导出 (Export), and you decide who gets it; 清除 (Clear) deletes everything at any time, and deleting the app deletes it too. The App Store version doesn't have this feature.</p>
-  <p><strong>TestFlight builds only:</strong> 联想 (next-word suggestions, in 设置 › 输入, on by default in test builds): after you type Chinese, the candidate bar lists words you may type next. The word-frequency table behind it is built into the app and holds only counts of which words go together, no source text. To put your own habits first, the keyboard remembers on this device which word you typed after which (word pairs and counts, up to about 5,000; the least recently used go first when full), never which app you're in. Nothing is remembered while Incognito (无痕模式) is on, while you type English, or in the fields the word log skips (passwords, verification codes, phone numbers, email, URLs, addresses and the like). The pairs stay in the keyboard's own container; they never go online and don't sync with iCloud. Tap 设置 › 输入 › 清除联想记录 (Clear) and the remembered pairs are deleted the next time the keyboard comes up; turning 联想 off stops both suggestions and remembering; deleting the app deletes them too. The App Store version doesn't have this feature yet.</p>
+  <p><strong>TestFlight builds only:</strong> AI 重排（实验）(AI reranking, experimental, in 输入 › 候选与联想): when it's on, the keyboard switches to a second, smaller language model installed with the app to reorder whole-sentence candidates on this device, using the text before the cursor. It also never goes online, learns nothing, and doesn't store what you type or the text before the cursor. The App Store version doesn't have this experimental switch.</p>
   <p>For English suggestions, the keyboard uses the contact names and Text Replacements that iOS provides to keyboards. The system hands these to the keyboard; they are used on device only and are never stored elsewhere or sent anywhere. The app does not ask for Contacts permission.</p>
 
   <h3>3. When the app goes online</h3>
@@ -216,8 +229,8 @@
 
   <h3>4. iCloud sync</h3>
   <ul>
-    <li>iCloud sync is on by default. You can turn it off at any time in 设置 (Settings) › iCloud 同步.</li>
-    <li>What syncs: your user dictionary (learned words), topic word lists, English words you told it not to autocorrect, and these input settings: fuzzy pinyin, pinyin scheme, script, English suggestions, autocorrect, pinyin shown in the text field, 9-key English candidates, and 9-key abbreviations (九宫格简拼). Saved phrases, pinned candidates, the word pairs 联想 remembers and the typing-quiz record do not sync.</li>
+    <li>iCloud sync asks first: on a new install it is off. When the dictionary is first ready, the app asks you once whether to sync learned words to your own iCloud, and syncing starts only if you choose Sync. You can turn it on or off at any time on the app's home screen under 词库 (Dictionaries) › iCloud 同步.</li>
+    <li>What syncs: your user dictionary (learned words), English words you told it not to autocorrect, and these input settings: fuzzy pinyin, pinyin scheme, script, English suggestions, autocorrect, pinyin shown in the text field, 9-key English candidates, and 9-key abbreviations (九宫格简拼). Saved phrases, pinned candidates, the word pairs 联想 remembers and the typing-quiz record do not sync.</li>
     <li>This data is stored with Apple's CloudKit in <strong>the private database of your own iCloud account</strong>. The developer has no access to private databases and can't see your data. Apple stores and transfers it under Apple's privacy policy.</li>
     <li>Only the main app syncs. The keyboard extension never goes online.</li>
   </ul>
@@ -230,14 +243,15 @@
   </ul>
 
   <h3>6. Full Access</h3>
-  <p>Full Access is optional. The app uses it only for haptic feedback, Paste and opening the app from the quick panel, and letting the keyboard save settings you change in the keyboard, English words you told it not to autocorrect, and the emoji you pick where the app can see them (which lets those English words sync with iCloud). It does not let the keyboard go online.</p>
+  <p>Full Access is optional. The app uses it only for haptic feedback, Paste and opening the app from the quick panel, the Paste button in empty verification-code and number fields, and letting the keyboard save settings you change in the keyboard, English words you told it not to autocorrect, and the emoji you pick where the app can see them (which lets those English words sync with iCloud). With it on, the keyboard still makes no network requests.</p>
   <p>Paste (粘贴) in the quick panel is the iOS system paste button: only when you tap it does iOS hand the clipboard to the keyboard, which puts the text straight into the text field, so there is no "Allow Paste" prompt. Clipboard contents are never stored or uploaded.</p>
+  <p>In a verification-code or number field, the keyboard asks iOS whether the clipboard holds a number. iOS answers only yes or no, so the keyboard never sees what it is, and it doesn't ask in any other field. Only when the field is empty and the clipboard holds a number does the system Paste button appear; again the keyboard gets the clipboard only when you tap it, puts the text straight into the text field, and never stores or uploads it. The 切换键盘 (Switch Keyboard) button next to it doesn't need Full Access and records nothing.</p>
 
   <h3>7. Children</h3>
   <p>The app collects no personal data from anyone, including children.</p>
 
   <h3>8. Future features</h3>
-  <p>This version has no AI features. If we add a feature that needs the internet (for example, generating an AI dictionary when you ask for one), only the main app will go online, only when you use it, and the keyboard will still never go online. We will update this policy before such a feature ships.</p>
+  <p>If we add a feature that needs the internet, only the main app will go online, only when you use it, and the keyboard will still never go online. We will update this policy before such a feature ships.</p>
 
   <h3>9. Changes and contact</h3>
   <p>If this policy changes, we will update this page and its effective date. Questions? Email <a href="mailto:saltkeyboard.app@gmail.com">saltkeyboard.app@gmail.com</a>.</p>

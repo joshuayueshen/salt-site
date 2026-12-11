@@ -46,21 +46,28 @@
     <ul>
       <li>按键震动；</li>
       <li>快捷面板里的「粘贴」：这是 iOS 系统的粘贴按钮，点一下直接粘贴，不会弹出「允许粘贴」的询问；只有你点它时键盘才拿到剪贴板内容，直接放进输入框，不保存、不上传；</li>
+      <li>空的验证码栏和数字输入框里的粘贴按钮：键盘只问 iOS 剪贴板里是不是数字，看不到内容；是数字才显示这个系统粘贴按钮，同样只有你点它时键盘才拿到内容，直接放进输入框，不保存、不上传（旁边的「切换键盘」不需要完全访问）；</li>
       <li>快捷面板里打开盐输入法 App 的快捷入口；</li>
       <li>让键盘把你在键盘里改的设置、「不再自动更正的英文词」和选过的 emoji 存到与 App 共用的位置，App 才能看到它们，英文词也因此能随 iCloud 同步（不开时这些只记在键盘自己那里，不同步）。</li>
     </ul>
-    <p>开了完全访问，键盘也不联网。在密码输入框中，iOS 会自动换用系统键盘。</p>
+    <p>开了完全访问，键盘也不联网：开启后 iOS 允许键盘联网，但盐的键盘不发出任何网络请求。在密码输入框中，iOS 会自动换用系统键盘。</p>
   </details>
 
   <details>
     <summary>怎么切换简体和繁体？</summary>
-    <p>打开 App，在「键盘」页的「字形」里选「简体」或「繁體」，下次弹出键盘时生效。繁體模式下，内置词库、雾凇词库和你自己加的主题词库都会转成繁体。</p>
+    <p>打开 App，在主页「输入」一栏的「字形」里选「简体」或「繁體」，下次弹出键盘时生效。繁體模式下，内置词库、雾凇词库和你自己加的词都会转成繁体。</p>
   </details>
 
   <details>
     <summary>九宫格怎么打英文？</summary>
     <p>用九宫格打中文时，如果按键正好拼成一个英文单词，英文会出现在中文候选里。例如按 6529 可以选到 okay。英文候选不会排在第一位。</p>
-    <p>不需要的话，在「设置」›「输入」里关闭「九宫格英文候选」。</p>
+    <p>不需要的话，在 App 主页「输入」›「候选与联想」里关闭「九宫格英文候选」。</p>
+  </details>
+
+  <details>
+    <summary>「联想」是什么？会记住我打的字吗？</summary>
+    <p>打完中文后，候选栏会列出你接下来可能打的词，轻点就能接着输入。为了把你常用的排在前面，键盘会在这台设备上记住你常连着打的词（只记词对和次数，不记所在的 App），存在键盘自己的位置，不同步、不上传。无痕模式、英文和密码、验证码等输入框里不记。</p>
+    <p>在 App 主页「输入」›「候选与联想」里可以关闭「联想」，或点「清除联想记录」。</p>
   </details>
 
   <details>
@@ -76,9 +83,9 @@
 
   <details>
     <summary>iCloud 同步会同步什么？怎么关闭？</summary>
-    <p>同步学会的词、主题词库、不再自动更正的英文词，以及模糊音、拼音方案、字形、英文拼写建议与自动更正、拼音显示在输入框中、九宫格英文候选、九宫格简拼这些输入习惯设置。键盘布局、震动等各设备分开设置。</p>
+    <p>同步学会的词、不再自动更正的英文词，以及模糊音、拼音方案、字形、英文拼写建议与自动更正、拼音显示在输入框中、九宫格英文候选、九宫格简拼这些输入习惯设置。键盘布局、震动等各设备分开设置。</p>
     <p>数据存在你自己的 iCloud 私有数据库里，开发者看不到。同步由 App 完成，键盘本身不联网。</p>
-    <p>默认开启。在「设置」›「iCloud 同步」可以关闭，或点「立即同步」。更换 iCloud 账号后，App 会让你选择「合并本机数据到此账号」或「仅本机使用」。</p>
+    <p>同步先问再开：新安装时是关着的，词库第一次准备好时，App 会问你一次「把学会的词同步到你自己的 iCloud？」，选「同步」才开始。之后在 App 主页「词库」›「iCloud 同步」可以打开或关闭，或点「立即同步」。更换 iCloud 账号后，App 会让你选择「合并本机数据到此账号」或「仅本机使用」。</p>
   </details>
 
   <details>
@@ -90,7 +97,7 @@
 
   <details>
     <summary>常用语存在哪里？会同步吗？</summary>
-    <p>在 App 的「设置」›「键盘」›「常用语」里添加和修改。在键盘的快捷面板里点「常用语」，轻点一条就能输入。</p>
+    <p>在 App 主页「键盘」›「常用语」里添加和修改。在键盘的快捷面板里点「常用语」，轻点一条就能输入。</p>
     <p>常用语只存在这台设备上（App 与键盘共用的位置），不同步、不上传。</p>
   </details>
 
@@ -101,13 +108,13 @@
 
   <details>
     <summary>「防误触」是什么？</summary>
-    <p>用全键盘打拼音时，如果点在两个键中间或按键边缘，键盘会根据前面打的字母，用 App 内置的字母概率表判断你更可能想按哪个键。判断在设备上完成，不收集任何数据。</p>
-    <p>在「设置」›「键盘」里开关，默认开启。九宫格、英文和大写状态下不起作用。</p>
+    <p>用全键盘打拼音时，如果点在两个键中间或按键边缘，键盘会根据前面打的字母，用 App 内置的字母概率表判断你更可能想按哪个键。如果你用全键盘做过打字小测验，还会参考测验算出的 4 个数（你点按键的平均偏移和散布），只存在本机。判断在设备上完成，不收集任何数据。</p>
+    <p>在 App 主页「键盘」一栏里开关，默认开启。九宫格、英文和大写状态下不起作用。</p>
   </details>
 
   <div class="contact">
     <strong>联系我们</strong>
-    <p>问题、建议或错误报告，请发邮件到 <a href="mailto:saltkeyboard.app@gmail.com">saltkeyboard.app@gmail.com</a>。方便的话请附上设备型号、iOS 版本和 App 版本（「设置」›「关于」›「版本」）。</p>
+    <p>问题、建议或错误报告，请发邮件到 <a href="mailto:saltkeyboard.app@gmail.com">saltkeyboard.app@gmail.com</a>。方便的话请附上设备型号、iOS 版本和 App 版本（App 主页「帮助与关于」›「版本」）。</p>
   </div>
 </section>
 
@@ -115,7 +122,7 @@
 <section id="zh-Hant" class="lang-block" lang="zh-Hant">
   <h2>支援</h2>
   <p>鹽輸入法的外觀和手感貼近 iOS 系統鍵盤，底層是開源的 Rime 引擎。輸入、聯想和學習都在你的裝置上完成。</p>
-  <p class="muted">目前 App 內的介面文字為簡體中文，以下引號內是 App 中實際顯示的字樣。</p>
+  <p class="muted">以下引號內是 App 在繁體中文裝置上實際顯示的字樣。</p>
 
   <h3>常見問題</h3>
 
@@ -134,53 +141,64 @@
     <p>不需要。關閉「完整取用」也能正常打字。iOS 對所有開啟完整取用的鍵盤顯示同一則提示，鹽輸入法只用它來：</p>
     <ul>
       <li>按鍵震動；</li>
-      <li>快捷面板裡的「粘贴」（貼上）：這是 iOS 系統的貼上按鈕，點一下直接貼上，不會跳出「允許貼上」的詢問；只有你點它時鍵盤才拿到剪貼簿內容，直接放進輸入框，不儲存、不上傳；</li>
+      <li>快捷面板裡的「貼上」：這是 iOS 系統的貼上按鈕，點一下直接貼上，不會跳出「允許貼上」的詢問；只有你點它時鍵盤才拿到剪貼簿內容，直接放進輸入框，不儲存、不上傳；</li>
+      <li>空白的驗證碼欄和數字輸入框裡的貼上按鈕：鍵盤只問 iOS 剪貼簿裡是不是數字，看不到內容；是數字才顯示這個系統貼上按鈕，同樣只有你點它時鍵盤才拿到內容，直接放進輸入框，不儲存、不上傳（旁邊的「切換鍵盤」不需要完整取用）；</li>
       <li>快捷面板裡打開鹽輸入法 App 的捷徑；</li>
       <li>讓鍵盤把你在鍵盤裡改的設定、「不再自動修正的英文字」和選過的 emoji 存到與 App 共用的位置，App 才看得到，英文字也因此能隨 iCloud 同步（不開時只記在鍵盤自己那裡，不會同步）。</li>
     </ul>
-    <p>開了完整取用，鍵盤也不連網。在密碼輸入框中，iOS 會自動換用系統鍵盤。</p>
+    <p>開了完整取用，鍵盤也不連網：開啟後 iOS 允許鍵盤連網，但鹽的鍵盤不發出任何網路請求。在密碼輸入框中，iOS 會自動換用系統鍵盤。</p>
   </details>
 
   <details>
     <summary>怎麼切換簡體和繁體？</summary>
-    <p>打開 App，在「键盘」頁的「字形」選「简体」或「繁體」，下次叫出鍵盤時生效。繁體模式下，內建詞庫、霧凇詞庫和你自己加的主題詞庫都會轉成繁體。</p>
+    <p>打開 App，在首頁「輸入」一欄的「字形」選「簡體」或「繁體」，下次叫出鍵盤時生效。繁體模式下，內建詞庫、霧凇詞庫和你自己加的詞都會轉成繁體。</p>
   </details>
 
   <details>
     <summary>九宮格怎麼打英文？</summary>
     <p>用九宮格打中文時，如果按鍵剛好拼成一個英文單字，英文會出現在中文候選裡。例如按 6529 可以選到 okay。英文候選不會排在第一個。</p>
-    <p>不需要的話，在「设置」›「输入」關閉「九宫格英文候选」。</p>
+    <p>不需要的話，在 App 首頁「輸入」›「候選與聯想」關閉「九宮格英文候選」。</p>
+  </details>
+
+  <details>
+    <summary>「聯想」是什麼？會記住我打的字嗎？</summary>
+    <p>打完中文後，候選列會列出你接下來可能打的詞，輕點就能接著輸入。為了把你常用的排在前面，鍵盤會在這台裝置上記住你常連著打的詞（只記詞對和次數，不記所在的 App），存在鍵盤自己的位置，不同步、不上傳。無痕模式、英文和密碼、驗證碼等輸入框裡不記。</p>
+    <p>在 App 首頁「輸入」›「候選與聯想」可以關閉「聯想」，或點「清除聯想記錄」。</p>
+  </details>
+
+  <details>
+    <summary>支援注音嗎？</summary>
+    <p>目前不支援。鹽輸入法現在提供全拼、九宮格拼音和雙拼，可以用拼音直接打出繁體字（把「字形」設為「繁體」）。</p>
   </details>
 
   <details>
     <summary>怎麼下載霧凇拼音詞庫？</summary>
     <ol>
-      <li>打開 App，進入「词库」›「基础词库」。</li>
-      <li>在「雾凇拼音」下點「下载雾凇词库」（約 46 MB，從霧凇的 GitHub 官方儲存庫下載）。</li>
+      <li>打開 App，進入「詞庫」›「基礎詞庫」。</li>
+      <li>在「霧凇拼音」下點「下載霧凇詞庫」（約 46 MB，從霧凇的 GitHub 官方儲存庫下載）。</li>
       <li>下載後 App 要整理詞庫，第一次可能需要一兩分鐘，請留在本頁等它完成。</li>
-      <li>在「基础词库」選擇「雾凇拼音」。</li>
+      <li>在「基礎詞庫」選擇「霧凇拼音」。</li>
     </ol>
-    <p>之後可以在同一頁「检查更新」或「删除雾凇词库」。霧凇拼音由 iDvel 維護，以 GPL-3.0 授權發布，鹽輸入法不內建。下載是唯一需要你主動連網的一步；鍵盤本身不連網。</p>
-    <p class="muted">注音一律使用內建詞庫。</p>
+    <p>之後可以在同一頁「檢查更新」或「刪除霧凇詞庫」。霧凇拼音由 iDvel 維護，以 GPL-3.0 授權發布，鹽輸入法不內建。下載是唯一需要你主動連網的一步；鍵盤本身不連網。</p>
   </details>
 
   <details>
     <summary>iCloud 同步會同步什麼？怎麼關閉？</summary>
-    <p>同步學會的詞、主題詞庫、不再自動修正的英文字，以及模糊音、拼音方案、字形、英文拼字建議與自動修正、拼音顯示在輸入框中、九宮格英文候選、九宮格簡拼這些輸入習慣設定。鍵盤佈局、震動等各裝置分開設定。</p>
+    <p>同步學會的詞、不再自動修正的英文字，以及模糊音、拼音方案、字形、英文拼字建議與自動修正、拼音顯示在輸入框中、九宮格英文候選、九宮格簡拼這些輸入習慣設定。鍵盤佈局、震動等各裝置分開設定。</p>
     <p>資料存在你自己的 iCloud 私人資料庫裡，開發者看不到。同步由 App 完成，鍵盤本身不連網。</p>
-    <p>預設開啟。在「设置」›「iCloud 同步」可以關閉，或點「立即同步」。更換 iCloud 帳號後，App 會讓你選擇「合并本机数据到此账号」或「仅本机使用」。</p>
+    <p>同步先問再開：新安裝時是關著的，詞庫第一次準備好時，App 會問你一次「把學會的詞同步到你自己的 iCloud？」，選「同步」才開始。之後在 App 首頁「詞庫」›「iCloud 同步」可以打開或關閉，或點「立即同步」。更換 iCloud 帳號後，App 會讓你選擇「合併本機資料到此帳號」或「僅本機使用」。</p>
   </details>
 
   <details>
-    <summary>「无痕模式」是什麼？</summary>
-    <p>點候選列左側的齒輪打開快捷面板，再點「无痕模式」。打開後，鹽不再學習你選的詞，也不記住不再自動修正的英文字和選過的 emoji，直到你手動關掉。</p>
-    <p>開著時，候選列左側的齒輪會換成劃掉的眼睛，空白鍵上顯示「無痕」，每次叫出鍵盤會短暫提示（點提示就能關掉），App 主頁也會顯示提醒。連續開了 24 小時以上，會問你一次要不要關掉。</p>
+    <summary>「無痕模式」是什麼？</summary>
+    <p>點候選列左側的齒輪打開快捷面板，再點「無痕模式」。打開後，鹽不再學習你選的詞，也不記住不再自動修正的英文字和選過的 emoji，直到你手動關掉。</p>
+    <p>開著時，候選列左側的齒輪會換成劃掉的眼睛，空白鍵上顯示「無痕」，每次叫出鍵盤會短暫提示（點提示就能關掉），App 首頁也會顯示提醒。連續開了 24 小時以上，會問你一次要不要關掉。</p>
     <p>不論開不開無痕模式，鍵盤都不連網。</p>
   </details>
 
   <details>
     <summary>常用語存在哪裡？會同步嗎？</summary>
-    <p>在 App 的「设置」›「键盘」›「常用语」裡新增和修改。在鍵盤的快捷面板裡點「常用语」，輕點一條就能輸入。</p>
+    <p>在 App 首頁「鍵盤」›「常用語」裡新增和修改。在鍵盤的快捷面板裡點「常用語」，輕點一條就能輸入。</p>
     <p>常用語只存在這台裝置上（App 與鍵盤共用的位置），不同步、不上傳。</p>
   </details>
 
@@ -190,14 +208,14 @@
   </details>
 
   <details>
-    <summary>「防误触」是什麼？</summary>
-    <p>用全鍵盤打拼音時，如果點在兩個鍵中間或按鍵邊緣，鍵盤會根據前面打的字母，用 App 內建的字母機率表判斷你比較可能想按哪個鍵。判斷在裝置上完成，不收集任何資料。</p>
-    <p>在「设置」›「键盘」開關，預設開啟。九宮格、英文和大寫狀態下不起作用。</p>
+    <summary>「防誤觸」是什麼？</summary>
+    <p>用全鍵盤打拼音時，如果點在兩個鍵中間或按鍵邊緣，鍵盤會根據前面打的字母，用 App 內建的字母機率表判斷你比較可能想按哪個鍵。如果你用全鍵盤做過打字小測驗，還會參考測驗算出的 4 個數（你點按鍵的平均偏移和散布），只存在本機。判斷在裝置上完成，不收集任何資料。</p>
+    <p>在 App 首頁「鍵盤」一欄開關，預設開啟。九宮格、英文和大寫狀態下不起作用。</p>
   </details>
 
   <div class="contact">
     <strong>聯絡我們</strong>
-    <p>問題、建議或錯誤回報，請寄信到 <a href="mailto:saltkeyboard.app@gmail.com">saltkeyboard.app@gmail.com</a>。方便的話請附上裝置型號、iOS 版本和 App 版本（「设置」›「关于」›「版本」）。</p>
+    <p>問題、建議或錯誤回報，請寄信到 <a href="mailto:saltkeyboard.app@gmail.com">saltkeyboard.app@gmail.com</a>。方便的話請附上裝置型號、iOS 版本和 App 版本（App 首頁「幫助與關於」›「版本」）。</p>
   </div>
 </section>
 
@@ -205,7 +223,7 @@
 <section id="en" class="lang-block" lang="en">
   <h2>Support</h2>
   <p>Salt is a Chinese keyboard that looks and feels like the iOS system keyboard, with the open-source Rime engine underneath. Typing, suggestions and learning all happen on your device.</p>
-  <p class="muted">The app's screens are currently in Simplified Chinese. Labels below are shown as they appear in the app, with a translation.</p>
+  <p class="muted">The app's screens are in Chinese: Traditional Chinese on a device set to Traditional Chinese, Simplified Chinese otherwise. Labels below are shown as they appear in the Simplified Chinese screens, with a translation.</p>
 
   <h3>FAQ</h3>
 
@@ -221,25 +239,37 @@
 
   <details>
     <summary>Do I need Full Access? What is it for?</summary>
-    <p>No. Typing works normally with Full Access off. iOS shows the same warning for every keyboard that asks for Full Access. Salt uses it only for:</p>
+    <p>No. You can type with Full Access off. iOS shows the same warning for every keyboard that asks for Full Access. Salt uses it only for:</p>
     <ul>
       <li>haptic feedback on key presses;</li>
       <li>Paste (粘贴) in the quick panel: it is the iOS system paste button, so one tap pastes with no "Allow Paste" prompt. The keyboard gets the clipboard only when you tap it, puts the text straight into the text field, and never stores or uploads it;</li>
+      <li>the Paste button in empty verification-code and number fields: the keyboard only asks iOS whether the clipboard holds a number and never sees what it is. Only then does the system Paste button appear, and again the keyboard gets the text only when you tap it, puts it straight into the field, and never stores or uploads it (the 切换键盘 (Switch Keyboard) button next to it doesn't need Full Access);</li>
       <li>the quick panel shortcut that opens the Salt app;</li>
       <li>letting the keyboard save settings you change in the keyboard, English words you told it not to autocorrect, and the emoji you pick, where the app can see them, which also lets those English words sync with iCloud. Without Full Access they stay with the keyboard only and don't sync.</li>
     </ul>
-    <p>The keyboard never goes online, with or without Full Access. In password fields iOS switches to the system keyboard automatically.</p>
+    <p>The keyboard never goes online, with or without Full Access: with it on, iOS would allow a keyboard network access, but Salt's keyboard makes no network requests. In password fields iOS switches to the system keyboard automatically.</p>
   </details>
 
   <details>
     <summary>How do I switch between Simplified and Traditional?</summary>
-    <p>In the app, on the 键盘 (Keyboard) tab, set 字形 (Script) to 简体 (Simplified) or 繁體 (Traditional). It takes effect the next time the keyboard appears. Traditional converts every dictionary, including rime-ice and your own topic word lists.</p>
+    <p>In the app, on the home screen under 输入 (Input), set 字形 (Script) to 简体 (Simplified) or 繁體 (Traditional). It takes effect the next time the keyboard appears. Traditional converts every dictionary, including rime-ice and the words you added yourself.</p>
   </details>
 
   <details>
     <summary>How do I type English on the 9-key pad?</summary>
     <p>When the keys you press on the 9-key pad also spell an English word, the word appears among the Chinese candidates. For example, 6529 offers "okay". English words are never ranked first.</p>
-    <p>To turn this off, go to 设置 (Settings) › 输入 (Input) and switch off 九宫格英文候选 (9-key English candidates).</p>
+    <p>To turn this off, go to 输入 (Input) › 候选与联想 (Candidates &amp; suggestions) on the app's home screen and switch off 九宫格英文候选 (9-key English candidates).</p>
+  </details>
+
+  <details>
+    <summary>What are next-word suggestions (联想)? Do they remember what I type?</summary>
+    <p>After you type Chinese, the candidate bar lists words you may type next; tap one to keep going. To put your habits first, the keyboard remembers on this device which words you often type together (word pairs and counts only, never which app you're in). This stays in the keyboard's own storage and never syncs or uploads. Nothing is remembered in Incognito, in English, or in password, verification-code and similar fields.</p>
+    <p>Turn 联想 off, or tap 清除联想记录 (Clear), on the app's home screen under 输入 (Input) › 候选与联想 (Candidates &amp; suggestions).</p>
+  </details>
+
+  <details>
+    <summary>Does Salt support Zhuyin (Bopomofo)?</summary>
+    <p>Not at the moment. Salt offers full pinyin, 9-key pinyin and double pinyin, and can type Traditional characters from pinyin (set 字形 to 繁體).</p>
   </details>
 
   <details>
@@ -255,9 +285,9 @@
 
   <details>
     <summary>What does iCloud sync sync, and how do I turn it off?</summary>
-    <p>It syncs the words Salt has learned, your topic word lists, English words you told it not to autocorrect, and these typing settings: fuzzy pinyin, pinyin scheme, script, English suggestions and autocorrect, pinyin shown in the text field, 9-key English candidates, and 9-key abbreviations (九宫格简拼). Keyboard layout, haptics and similar settings stay per device.</p>
+    <p>It syncs the words Salt has learned, English words you told it not to autocorrect, and these typing settings: fuzzy pinyin, pinyin scheme, script, English suggestions and autocorrect, pinyin shown in the text field, 9-key English candidates, and 9-key abbreviations (九宫格简拼). Keyboard layout, haptics and similar settings stay per device.</p>
     <p>The data lives in your own private iCloud database, where the developer can't see it. The app does the syncing; the keyboard itself never goes online.</p>
-    <p>Sync is on by default. Turn it off, or tap 立即同步 (Sync now), in 设置 (Settings) › iCloud 同步. If you switch iCloud accounts, the app asks whether to merge this device's data into the new account or keep it on this device only.</p>
+    <p>Sync asks first: on a new install it is off, and when the dictionary is first ready the app asks you once whether to sync learned words to your own iCloud. Syncing starts only if you choose Sync. Turn it on or off, or tap 立即同步 (Sync now), on the app's home screen under 词库 (Dictionaries) › iCloud 同步. If you switch iCloud accounts, the app asks whether to merge this device's data into the new account or keep it on this device only.</p>
   </details>
 
   <details>
@@ -269,7 +299,7 @@
 
   <details>
     <summary>Where are saved phrases (常用语) stored? Do they sync?</summary>
-    <p>Add and edit them in the app under 设置 (Settings) › 键盘 (Keyboard) › 常用语 (Saved phrases). In the keyboard's quick panel, tap 常用语 and then tap a phrase to type it.</p>
+    <p>Add and edit them in the app on the home screen under 键盘 (Keyboard) › 常用语 (Saved phrases). In the keyboard's quick panel, tap 常用语 and then tap a phrase to type it.</p>
     <p>Saved phrases are stored only on this device (in the space the app and keyboard share). They are never synced or uploaded.</p>
   </details>
 
@@ -280,13 +310,13 @@
 
   <details>
     <summary>What is 防误触 (Touch correction)?</summary>
-    <p>When you type pinyin on the full keyboard and tap between two keys or near a key's edge, the keyboard looks at the letters before it and uses a letter-probability table built into the app to pick the key you more likely meant. This happens on device; no data is collected.</p>
-    <p>Turn it on or off in 设置 (Settings) › 键盘 (Keyboard). It's on by default and does nothing on the 9-key pad, in English, or with Shift on.</p>
+    <p>When you type pinyin on the full keyboard and tap between two keys or near a key's edge, the keyboard looks at the letters before it and uses a letter-probability table built into the app to pick the key you more likely meant. If you took the typing quiz on the full keyboard, it also uses the 4 numbers the quiz worked out (your average tap offset and spread), kept only on this device. This happens on device; no data is collected.</p>
+    <p>Turn it on or off on the app's home screen under 键盘 (Keyboard). It's on by default and does nothing on the 9-key pad, in English, or with Shift on.</p>
   </details>
 
   <div class="contact">
     <strong>Contact</strong>
-    <p>For questions, suggestions or bug reports, email <a href="mailto:saltkeyboard.app@gmail.com">saltkeyboard.app@gmail.com</a>. If you can, include your device model, iOS version and the app version (设置 › 关于 › 版本).</p>
+    <p>For questions, suggestions or bug reports, email <a href="mailto:saltkeyboard.app@gmail.com">saltkeyboard.app@gmail.com</a>. If you can, include your device model, iOS version and the app version (home screen › 帮助与关于 › 版本).</p>
   </div>
 </section>
 
